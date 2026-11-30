@@ -65,7 +65,7 @@ sleepSeconds <- function(x)
 buildtable <- function(avalue, dfname, by1, by2, dignum){
   byvarslist <- c(by1,by2)
   summary <- eval(dfname)[,list(
-    n = .N,
+    n = sum(!is.na(eval(avalue))),
     mean = round(mean(eval(avalue), na.rm = TRUE), digits=dignum),
     sd = round(sd(eval(avalue), na.rm = TRUE), digits=dignum+1),
     min = round(min(eval(avalue), na.rm = TRUE), digits=dignum),
